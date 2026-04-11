@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIU — University for the Age of AI Agents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;0,8..60,900;1,8..60,700&display=swap" rel="stylesheet">
+  <style>
+
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root {
+  --red:        #c41230;
+  --red-dark:   #941120;
+  --red-dim:    rgba(196,18,48,0.12);
+  --black:      #000000;
+  --white:      #ffffff;
+  --iron:       #6d6e71;
+  --steel:      #e0e0e0;
+  --off-white:  #f5f5f5;
+  --gold:       #fdb515;
+  --gold-dim:   rgba(253,181,21,0.15);
+  --navy:       #043673;
+  --sky:        #007bc0;
+  --teal:       #008f91;
+  --weaver:     #182c4b;
+
+  --serif:  'Source Serif 4', 'Times New Roman', Georgia, serif;
+  --sans:   'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --shadow-card:   rgba(0,0,0,0.08) 0px 2px 8px;
+  --shadow-raised: rgba(0,0,0,0.14) 0px 4px 16px;
+  --shadow-deep:   rgba(0,0,0,0.20) 0px 8px 32px;
+}
+
+/* ─────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--sky); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { display: block; max-width: 100%; }
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+/* ─────────────────────────────────────────
+   UTILITY BAR
+───────────────────────────────────────── */
+.util-bar {
+  background: var(--black);
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+.util-bar .container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 28px;
+}
+.util-bar a {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.3px;
+  transition: color .15s;
+}
+.util-bar a:hover { color: var(--white); text-decoration: none; }
+
+/* ─────────────────────────────────────────
+   NAVIGATION
+───────────────────────────────────────── */
+nav {
+  background: var(--red);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: rgba(0,0,0,0.25) 0px 2px 12px;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  gap: 0;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 48px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.nav-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.nav-wordmark span {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  letter-spacing: 0.1px;
+}
+.nav-wordmark .sub {
+  font-size: 10px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.3px;
+}
+.nav-sigil {
+  width: 38px;
+  height: 38px;
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--red);
+  flex-shrink: 0;
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+  flex: 1;
+}
+.nav-links a {
+  display: block;
+  padding: 0 18px;
+  height: 64px;
+  line-height: 64px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--white);
+  transition: background .15s;
+}
+.nav-links a:hover { background: rgba(0,0,0,0.18); text-decoration: none; }
+.nav-links a.active { background: rgba(0,0,0,0.28); font-weight: 600; }
+.nav-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.btn-give {
+  background: var(--gold);
+  color: var(--black);
+  padding: 7px 18px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  transition: background .15s;
+}
+.btn-give:hover { background: #e8a510; color: var(--black); text-decoration: none; }
+
+/* ─────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 11px 26px;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: background .15s, color .15s, border-color .15s;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--red); color: var(--white); }
+.btn-primary:hover { background: var(--red-dark); color: var(--white); text-decoration: none; }
+.btn-outline { background: transparent; color: var(--red); border: 2px solid var(--red); padding: 9px 24px; }
+.btn-outline:hover { background: var(--red); color: var(--white); text-decoration: none; }
+.btn-inverse { background: var(--white); color: var(--red); }
+.btn-inverse:hover { background: rgba(255,255,255,0.9); color: var(--red); text-decoration: none; }
+.btn-ghost-white {
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  border: 2px solid rgba(255,255,255,0.35);
+  padding: 9px 24px;
+}
+.btn-ghost-white:hover { border-color: rgba(255,255,255,0.8); color: var(--white); text-decoration: none; }
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: #050810;
+}
+
+/* Agent network canvas */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 60% 40%, rgba(196,18,48,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 70%, rgba(4,54,115,0.20) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 80% 80%, rgba(0,143,145,0.10) 0%, transparent 60%);
+}
+/* Grid lines suggesting a circuit / knowledge graph */
+.hero-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(196,18,48,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196,18,48,0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: grid-drift 40s linear infinite;
+}
+@keyframes grid-drift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 72px 72px; }
+}
+
+/* Floating agent nodes */
+.node {
+  position: absolute;
+  border-radius: 50%;
+  animation: pulse 4s ease-in-out infinite;
+}
+.node::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.3;
+  animation: ring-expand 4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: .6; transform: scale(1); }
+  50%      { opacity: 1;  transform: scale(1.15); }
+}
+@keyframes ring-expand {
+  0%,100% { transform: scale(1); opacity: .3; }
+  50%      { transform: scale(1.5); opacity: 0; }
+}
+.node-1 { width:10px;height:10px;background:#c41230;color:#c41230;top:22%;left:18%;animation-delay:0s; }
+.node-2 { width:6px;height:6px;background:#fdb515;color:#fdb515;top:35%;left:72%;animation-delay:.8s; }
+.node-3 { width:8px;height:8px;background:#007bc0;color:#007bc0;top:62%;left:55%;animation-delay:1.6s; }
+.node-4 { width:5px;height:5px;background:#008f91;color:#008f91;top:75%;left:28%;animation-delay:2.4s; }
+.node-5 { width:7px;height:7px;background:#c41230;color:#c41230;top:18%;left:83%;animation-delay:3.2s; }
+.node-6 { width:4px;height:4px;background:#fdb515;color:#fdb515;top:55%;left:12%;animation-delay:.4s; }
+
+/* SVG connector lines */
+.hero-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  padding: 120px 64px 100px;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(196,18,48,0.5);
+  background: rgba(196,18,48,0.12);
+  padding: 5px 14px;
+  border-radius: 2px;
+  margin-bottom: 32px;
+}
+.hero-badge-dot {
+  width: 7px; height: 7px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+.hero-badge span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+  color: var(--white);
+  max-width: 820px;
+  margin-bottom: 28px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+.hero h1 .line-red {
+  display: block;
+  color: var(--red);
+  -webkit-text-stroke: 1px var(--red);
+}
+.hero-lead {
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: 0.1px;
+  color: rgba(255,255,255,0.7);
+  max-width: 580px;
+  margin-bottom: 44px;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 72px;
+}
+.hero-proof {
+  display: flex;
+  gap: 48px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.proof-item {}
+.proof-number {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.proof-number span { color: var(--red); }
+.proof-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+/* ─────────────────────────────────────────
+   MANIFESTO STRIP
+───────────────────────────────────────── */
+.manifesto {
+  background: var(--red);
+  padding: 56px 0;
+  overflow: hidden;
+  position: relative;
+}
+.manifesto::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0px, var(--gold) 8px,
+    var(--red-dark) 8px, var(--red-dark) 16px
+  );
+}
+.manifesto-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+}
+.manifesto-label {
+  flex-shrink: 0;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-top: 8px;
+}
+.manifesto-text {
+  flex: 1;
+}
+.manifesto-text blockquote {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.manifesto-text p {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.75);
+  max-width: 680px;
+}
+.manifesto-stat {
+  flex-shrink: 0;
+  text-align: right;
+  padding-left: 80px;
+  border-left: 1px solid rgba(255,255,255,0.2);
+}
+.manifesto-stat-number {
+  font-family: var(--serif);
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.manifesto-stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.6);
+  max-width: 160px;
+  line-height: 1.4;
+}
+
+/* ─────────────────────────────────────────
+   SECTION SHARED
+───────────────────────────────────────── */
+.section { padding: 96px 0; }
+.section.bg-off { background: var(--off-white); }
+.section.bg-dark { background: var(--weaver); }
+.section.bg-black { background: var(--black); }
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.tartan-bar {
+  width: 40px; height: 4px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+.section-label span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--iron);
+}
+.section-label.on-dark span { color: rgba(255,255,255,0.45); }
+.section-label.on-dark .tartan-bar { background: var(--gold); }
+
+.section-heading {
+  font-family: var(--sans);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.2px;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.section-heading.on-dark { color: var(--white); }
+.section-lead {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: 0.1px;
+  color: var(--iron);
+  max-width: 600px;
+}
+.section-lead.on-dark { color: rgba(255,255,255,0.65); }
+
+.section-header { margin-bottom: 56px; }
+
+/* ─────────────────────────────────────────
+   WHAT IS THE AGENTIC ERA
+───────────────────────────────────────── */
+.era-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.era-lede {
+  position: sticky;
+  top: 96px;
+}
+.era-lede h2 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.4px;
+  color: var(--black);
+  margin-bottom: 24px;
+}
+.era-lede h2 span { color: var(--red); }
+.era-lede p {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--iron);
+  margin-bottom: 16px;
+}
+.era-lede p strong { color: var(--black); font-weight: 600; }
+.era-cards { display: flex; flex-direction: column; gap: 20px; }
+.era-card {
+  background: var(--white);
+  border: 1px solid var(--steel);
+  border-top: 4px solid var(--red);
+  border-radius: 4px;
+  padding: 28px 28px 24px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow .2s;
+}
+.era-card:hover { box-shadow: var(--shadow-raised); }
+.era-card-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+.era-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--black);
+  margin-bottom: 10px;
+}
+.era-card p {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.60;
+  color: var(--iron);
+}
+
+/* ─────────────────────────────────────────
+   PROGRAMS
+───────────────────────────────────────── */
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--steel);
+  border: 2px solid var(--steel);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.program-card {
+  background: var(--white);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  transition: background .15s;
+  cursor: pointer;
+  position: relative;
+}
+.program-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 0;
+  background: var(--red);
+  transition: height .2s;
+}
+.program-card:hover::before { height: 4px; }
+.program-card:hover { background: #fafafa; }
+.program-level {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--iron);
+  margin-bottom: 12px;
+}
+.program-card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+.program-card p {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.60;
+  color: var(--iron);
+  flex: 1;
+  margin-bottom: 24px;
+}
+.program-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--red);
+  background: var(--red-dim);
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+.program-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--red);
+  letter-spacing: 0.3px;
+  margin-top: auto;
+}
+.program-link:hover { color: var(--red-dark); text-decoration: underline; }
+
+/* ─────────────────────────────────────────
+   RESEARCH LABS
+───────────────────────────────────────── */
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.lab-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  padding: 36px;
+  transition: background .2s, border-color .2s;
+  cursor: pointer;
+}
+.lab-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(253,181,21,0.4);
+}
+.lab-number {
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 900;
+  color: rgba(196,18,48,0.5);
+  line-height: 1;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+.lab-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+.lab-card p {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 20px;
+}
+.lab-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lab-pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: rgba(253,181,21,0.85);
+  background: rgba(253,181,21,0.1);
+  border: 1px solid rgba(253,181,21,0.2);
+  padding: 3px 10px;
+  border-radius: 2px;
+}
+
+/* ─────────────────────────────────────────
+   CURRICULUM TICKER
+───────────────────────────────────────── */
+.courses-section { background: var(--off-white); }
+.courses-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  margin-bottom: 56px;
+}
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.course-card {
+  background: var(--white);
+  border: 1px solid var(--steel);
+  border-radius: 4px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow .2s, border-color .2s;
+}
+.course-card:hover {
+  box-shadow: var(--shadow-raised);
+  border-color: var(--red);
+}
+.course-code {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.course-card h4 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+.course-card p {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--iron);
+}
+
+/* ─────────────────────────────────────────
+   STATS
+───────────────────────────────────────── */
+.stats-band {
+  background: var(--red);
+  padding: 72px 0;
+  position: relative;
+  overflow: hidden;
+}
+.stats-band::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0,0,0,0.2) 0, rgba(0,0,0,0.2) 8px,
+    transparent 8px, transparent 16px
+  );
+}
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.stat {
+  text-align: center;
+  padding: 0 40px;
+  border-right: 1px solid rgba(255,255,255,0.18);
+}
+.stat:last-child { border-right: none; }
+.stat-n {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.stat-n sup { font-size: 28px; vertical-align: super; }
+.stat-caption {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.4;
+}
+
+/* ─────────────────────────────────────────
+   HOW IT WORKS
+───────────────────────────────────────── */
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  counter-reset: step;
+  position: relative;
+}
+.how-grid::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: calc(12.5% + 28px);
+  right: calc(12.5% + 28px);
+  height: 1px;
+  background: var(--steel);
+  z-index: 0;
+}
+.how-step {
+  padding: 0 24px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.step-dot {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--red);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 24px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--red);
+  counter-increment: step;
+  transition: background .2s;
+}
+.how-step:hover .step-dot { background: var(--red); color: var(--white); }
+.how-step h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.how-step p {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.60;
+  color: var(--iron);
+}
+
+/* ─────────────────────────────────────────
+   QUOTE / FACULTY
+───────────────────────────────────────── */
+.quote-section {
+  background: var(--navy);
+  padding: 96px 0;
+}
+.quote-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 96px;
+  align-items: center;
+}
+.quote-block blockquote {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.30;
+  color: var(--white);
+  margin-bottom: 28px;
+  position: relative;
+  padding-left: 24px;
+}
+.quote-block blockquote::before {
+  content: '"';
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1;
+  opacity: 0.6;
+}
+.quote-attr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.attr-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--red);
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.attr-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+.attr-title {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.5);
+}
+.faculty-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.faculty-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  padding: 20px;
+  transition: background .15s;
+  cursor: pointer;
+}
+.faculty-card:hover { background: rgba(255,255,255,0.10); }
+.faculty-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--white);
+}
+.faculty-card h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.faculty-card p {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.5;
+}
+.faculty-card .area {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--gold);
+}
+
+/* ─────────────────────────────────────────
+   CTA SECTION
+───────────────────────────────────────── */
+.cta-section {
+  background: var(--red);
+  padding: 96px 0;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.cta-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  align-items: center;
+}
+.cta-inner h2 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.4px;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.cta-inner p {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.75);
+  max-width: 520px;
+}
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  min-width: 200px;
+}
+.cta-actions .btn { justify-content: center; }
+.cta-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer {
+  background: var(--black);
+  padding: 72px 0 36px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr 1fr;
+  gap: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 32px;
+}
+.footer-brand {}
+.footer-sig {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.footer-sigil {
+  width: 36px; height: 36px;
+  background: var(--red);
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--white);
+}
+.footer-sig-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+}
+.footer-brand p {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 8px;
+}
+.footer-social {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+.social-btn {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 11px;
+  font-weight: 700;
+  transition: border-color .15s, color .15s;
+  text-decoration: none;
+}
+.social-btn:hover { border-color: rgba(255,255,255,0.6); color: var(--white); text-decoration: none; }
+.footer-col h5 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col ul a {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  transition: color .15s;
+}
+.footer-col ul a:hover { color: var(--white); text-decoration: none; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-bottom p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+}
+.footer-bottom-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-bottom-links a {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  transition: color .15s;
+}
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.6); text-decoration: none; }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .container { padding: 0 40px; }
+  .hero-content { padding: 100px 40px 80px; }
+  .era-grid { grid-template-columns: 1fr; gap: 48px; }
+  .era-lede { position: static; }
+  .programs-grid { grid-template-columns: 1fr 1fr; }
+  .labs-grid { grid-template-columns: 1fr; }
+  .courses-intro { grid-template-columns: 1fr; gap: 0; margin-bottom: 40px; }
+  .courses-grid { grid-template-columns: 1fr 1fr; }
+  .quote-layout { grid-template-columns: 1fr; gap: 48px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .hero-content { padding: 72px 20px 64px; }
+  .hero-proof { flex-wrap: wrap; gap: 32px; }
+  .manifesto-inner { flex-direction: column; gap: 32px; }
+  .manifesto-label { writing-mode: initial; transform: none; }
+  .manifesto-stat { padding-left: 0; border-left: none; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 24px; text-align: left; }
+  .programs-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .stat { border-right: none; }
+  .how-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .how-grid::before { display: none; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+  .cta-actions { flex-direction: row; min-width: auto; }
+  .footer-top { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .faculty-grid { grid-template-columns: 1fr; }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- ── UTILITY BAR ── -->
+<div class="util-bar">
+  <div class="container">
+    <a href="#">MyAIU</a>
+    <a href="#">Alumni Network</a>
+    <a href="#">Research Portal</a>
+    <a href="#">Events</a>
+    <a href="#">Media</a>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <div class="nav-sigil">A</div>
+        <div class="nav-wordmark">
+          <span>Agentic Intelligence</span>
+          <span>University</span>
+          <span class="sub">Global · Online · Residential</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">AI & Agents</a></li>
+        <li><a href="#">Programs</a></li>
+        <li><a href="#">Research</a></li>
+        <li><a href="#">Admission</a></li>
+        <li><a href="#">Campus Life</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="btn-give">Give</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-canvas">
+    <div class="node node-1"></div>
+    <div class="node node-2"></div>
+    <div class="node node-3"></div>
+    <div class="node node-4"></div>
+    <div class="node node-5"></div>
+    <div class="node node-6"></div>
+    <svg class="hero-connectors" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="259" y1="176" x2="1037" y2="280" stroke="rgba(196,18,48,0.15)" stroke-width="1"/>
+      <line x1="1037" y1="280" x2="792" y2="496" stroke="rgba(0,123,192,0.12)" stroke-width="1"/>
+      <line x1="792" y1="496" x2="403" y2="600" stroke="rgba(0,143,145,0.10)" stroke-width="1"/>
+      <line x1="259" y1="176" x2="403" y2="600" stroke="rgba(196,18,48,0.08)" stroke-width="1"/>
+      <line x1="1195" y1="144" x2="1037" y2="280" stroke="rgba(253,181,21,0.12)" stroke-width="1"/>
+      <line x1="173" y1="440" x2="403" y2="600" stroke="rgba(4,54,115,0.12)" stroke-width="1"/>
+      <line x1="173" y1="440" x2="259" y2="176" stroke="rgba(196,18,48,0.08)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Now accepting applications · Fall 2025</span>
+    </div>
+
+    <h1>
+      We Built the First AI.<br>
+      Now We're Building<br>
+      <em>What Comes Next.</em>
+    </h1>
+
+    <p class="hero-lead">
+      The age of AI agents demands a new kind of university education — one built at the intersection of computer science, cognitive systems, ethics, and human-centered design. AIU was built from the ground up for this moment — the first university designed around the age of AI agents.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#" class="btn btn-primary">Explore AI Agent Programs</a>
+      <a href="#" class="btn btn-ghost-white">Watch: The Agentic Era</a>
+    </div>
+
+    <div class="hero-proof">
+      <div class="proof-item">
+        <div class="proof-number">Est.<span>'18</span></div>
+        <div class="proof-label">Founded for the Agentic Era</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-number">#1</div>
+        <div class="proof-label">AI Agent Curriculum</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-number">$420<span>M</span></div>
+        <div class="proof-label">Annual Research Budget</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-number">38</div>
+        <div class="proof-label">AI-Focused Labs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MANIFESTO ── -->
+<div class="manifesto">
+  <div class="container">
+    <div class="manifesto-inner">
+      <div class="manifesto-label">Our Position</div>
+      <div class="manifesto-text">
+        <blockquote>
+          "AI agents don't just run code. They perceive, reason, plan, and act. Training the people who build them — and the guardrails around them — is the defining academic challenge of our generation."
+        </blockquote>
+        <p>AIU was founded by researchers and practitioners who believed that building the institutions of the agentic era required a university purpose-built for it — not retrofitted. Today, AIU leads the field in agentic AI systems, multi-agent reasoning, autonomous planning, and the governance frameworks the world urgently needs.</p>
+      </div>
+      <div class="manifesto-stat">
+        <div class="manifesto-stat-number">2018</div>
+        <div class="manifesto-stat-label">Year AIU was founded as the first university for the age of AI</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WHAT IS THE AGENTIC ERA ── -->
+<section class="section">
+  <div class="container">
+    <div class="era-grid">
+      <div class="era-lede">
+        <div class="section-label">
+          <div class="tartan-bar"></div>
+          <span>The Shift</span>
+        </div>
+        <h2>From Models to <span>Agents</span></h2>
+        <p>The first wave of AI gave us tools — systems that respond when asked. The second wave is fundamentally different. <strong>AI agents act autonomously</strong>, pursue multi-step goals, use tools, spawn sub-agents, and operate in the world over extended time horizons.</p>
+        <p>This shift changes what it means to study computer science, cognitive systems, policy, law, and organizational behavior. It changes what every professional needs to know. AIU is building the curriculum for this moment.</p>
+        <a href="#" class="btn btn-outline" style="margin-top: 32px;">Read Our Research Agenda</a>
+      </div>
+
+      <div class="era-cards">
+        <div class="era-card">
+          <div class="era-card-tag">Capability Shift</div>
+          <h3>Long-Horizon Planning &amp; Autonomous Execution</h3>
+          <p>Modern AI agents can decompose complex goals, form multi-step plans, revise strategies in real time, and execute sequences of actions — including writing and running code, browsing the web, and calling external APIs — without human intervention at each step.</p>
+        </div>
+        <div class="era-card">
+          <div class="era-card-tag">Architecture Shift</div>
+          <h3>Multi-Agent Systems &amp; Emergent Coordination</h3>
+          <p>Single agents give way to ecosystems of collaborating agents with specialized roles — orchestrators, executors, critics, validators. Understanding how to design, debug, and govern these networks is the new systems engineering challenge.</p>
+        </div>
+        <div class="era-card">
+          <div class="era-card-tag">Societal Shift</div>
+          <h3>Human–Agent Teaming &amp; Trust</h3>
+          <p>As agents enter hospitals, courtrooms, trading floors, and classrooms, the central design question becomes: how do humans and AI systems build appropriate trust, share control, and catch each other's failures? This is AIU's Human-Agent Interaction research at its core.</p>
+        </div>
+        <div class="era-card">
+          <div class="era-card-tag">Safety Imperative</div>
+          <h3>Alignment, Oversight &amp; Governance</h3>
+          <p>Autonomous systems that act in the world require new safety frameworks, interpretability tools, and institutional guardrails. AIU's Institute for AI Safety, School of Computing, and College of Policy &amp; Governance are building the policy and technical foundations this era demands.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROGRAMS ── -->
+<section class="section bg-off">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">
+        <div class="tartan-bar"></div>
+        <span>Degrees &amp; Programs</span>
+      </div>
+      <h2 class="section-heading">Built for the Agentic Era</h2>
+      <p class="section-lead">Every program has been redesigned around the skills that matter when AI agents are your collaborators, your tools, and your responsibility.</p>
+    </div>
+
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-level">Undergraduate · 4 Years</div>
+        <h3>B.S. in Intelligent Systems Engineering</h3>
+        <p>A new major combining classical CS foundations with agent architecture, human-AI interaction, and responsible deployment. Graduates are fluent in systems programming, LLM orchestration, and agentic design patterns.</p>
+        <div class="program-tags">
+          <span class="tag">Agent Frameworks</span>
+          <span class="tag">Systems Programming</span>
+          <span class="tag">Ethics</span>
+        </div>
+        <a href="#" class="program-link">Program Details →</a>
+      </div>
+
+      <div class="program-card">
+        <div class="program-level">Graduate · 1.5 Years</div>
+        <h3>M.S. in Agentic AI Systems</h3>
+        <p>An intensive professional master's focused on building, evaluating, and deploying AI agent systems at production scale. Curriculum includes multi-agent coordination, tool use, RAG architectures, and agentic safety engineering.</p>
+        <div class="program-tags">
+          <span class="tag">Multi-Agent</span>
+          <span class="tag">Production Systems</span>
+          <span class="tag">Evaluation</span>
+        </div>
+        <a href="#" class="program-link">Program Details →</a>
+      </div>
+
+      <div class="program-card">
+        <div class="program-level">Graduate · 4–5 Years</div>
+        <h3>Ph.D. in Machine Learning &amp; Autonomous Systems</h3>
+        <p>Research-intensive doctoral training at the frontier of agent reasoning, world modeling, reinforcement learning, and multi-agent game theory. Advised by AIU's world-leading ML and robotics faculty.</p>
+        <div class="program-tags">
+          <span class="tag">Research</span>
+          <span class="tag">Reinforcement Learning</span>
+          <span class="tag">World Models</span>
+        </div>
+        <a href="#" class="program-link">Program Details →</a>
+      </div>
+
+      <div class="program-card">
+        <div class="program-level">Graduate · 2 Years</div>
+        <h3>M.S. in AI Policy &amp; Governance</h3>
+        <p>For leaders who need to govern, regulate, and manage the deployment of autonomous AI systems. Joint degree with AIU's College of Policy &amp; Governance covering technical literacy, risk assessment, and global AI policy frameworks.</p>
+        <div class="program-tags">
+          <span class="tag">Policy</span>
+          <span class="tag">Risk</span>
+          <span class="tag">Governance</span>
+        </div>
+        <a href="#" class="program-link">Program Details →</a>
+      </div>
+
+      <div class="program-card">
+        <div class="program-level">Executive · 12 Weeks</div>
+        <h3>Executive Certificate: Leading with AI Agents</h3>
+        <p>For senior leaders deploying agentic AI in enterprise contexts. Covers agent evaluation, workflow integration, risk management, and organizational change. Cohort-based, online-first with one on-campus intensive.</p>
+        <div class="program-tags">
+          <span class="tag">Executive</span>
+          <span class="tag">Enterprise</span>
+          <span class="tag">Online</span>
+        </div>
+        <a href="#" class="program-link">Program Details →</a>
+      </div>
+
+      <div class="program-card">
+        <div class="program-level">Undergraduate · Minor</div>
+        <h3>Minor in Human–Agent Interaction</h3>
+        <p>Open to students in any AIU college. Covers cognitive science of human-AI trust, agent UX design, accessibility, and the behavioral economics of automation. Taught jointly by AIU's School of Computing, HCI Institute, and College of Arts &amp; Sciences.</p>
+        <div class="program-tags">
+          <span class="tag">Interdisciplinary</span>
+          <span class="tag">HCI</span>
+          <span class="tag">Cognitive Science</span>
+        </div>
+        <a href="#" class="program-link">Program Details →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-band">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-n">38</div>
+        <div class="stat-caption">AI & Autonomous Systems Research Labs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">210<sup>+</sup></div>
+        <div class="stat-caption">Faculty Publishing on AI Agents</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">#1</div>
+        <div class="stat-caption">AI Agent Curriculum Ranking</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">$52<sup>M</sup></div>
+        <div class="stat-caption">Annual Agentic AI Research Funding</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── RESEARCH LABS ── -->
+<section class="section bg-black">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label on-dark">
+        <div class="tartan-bar" style="background:var(--gold)"></div>
+        <span style="color:rgba(255,255,255,0.4)">Research &amp; Labs</span>
+      </div>
+      <h2 class="section-heading on-dark">Where the Work Happens</h2>
+      <p class="section-lead on-dark">AIU's research ecosystem on autonomous systems spans five institutes, three continents, and every layer of the AI stack — from silicon to governance.</p>
+    </div>
+
+    <div class="labs-grid">
+      <div class="lab-card">
+        <div class="lab-number">01</div>
+        <h3>Language &amp; Reasoning Institute</h3>
+        <p>Foundational research in NLP, dialogue systems, and agentic language models. Leading work in retrieval-augmented generation, grounding, and long-horizon agent reasoning.</p>
+        <div class="lab-focus">
+          <span class="lab-pill">Dialogue Systems</span>
+          <span class="lab-pill">RAG</span>
+          <span class="lab-pill">Agent Reasoning</span>
+          <span class="lab-pill">Grounding</span>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-number">02</div>
+        <h3>Autonomous Systems Institute</h3>
+        <p>Advances autonomous agents operating in unstructured physical environments — from autonomous vehicles to surgical robots to field exploration. Pioneering research in embodied AI and physical agent deployment.</p>
+        <div class="lab-focus">
+          <span class="lab-pill">Autonomous Navigation</span>
+          <span class="lab-pill">Manipulation</span>
+          <span class="lab-pill">Perception</span>
+          <span class="lab-pill">Field Robotics</span>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-number">03</div>
+        <h3>Human–Agent Interaction Institute</h3>
+        <p>Studies how people understand, collaborate with, and maintain appropriate oversight of AI agents. Pioneering research in explainability, agent UX, human-AI teaming, and the design of trustworthy autonomous systems.</p>
+        <div class="lab-focus">
+          <span class="lab-pill">Human–Agent Teaming</span>
+          <span class="lab-pill">Trust Calibration</span>
+          <span class="lab-pill">XAI</span>
+          <span class="lab-pill">Agent UX</span>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-number">04</div>
+        <h3>AI Safety &amp; Security Institute</h3>
+        <p>Focused on adversarial robustness of AI agents, prompt injection defenses, multi-agent trust protocols, and the security and safety implications of autonomous code execution in production environments.</p>
+        <div class="lab-focus">
+          <span class="lab-pill">Agent Security</span>
+          <span class="lab-pill">Adversarial ML</span>
+          <span class="lab-pill">Prompt Injection</span>
+          <span class="lab-pill">Trust Protocols</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CURRICULUM ── -->
+<section class="section courses-section">
+  <div class="container">
+    <div class="courses-intro">
+      <div>
+        <div class="section-label">
+          <div class="tartan-bar"></div>
+          <span>Sample Curriculum</span>
+        </div>
+        <h2 class="section-heading">What You Actually Study</h2>
+        <p class="section-lead">Courses designed around real-world agentic AI challenges — from foundational theory to systems that ship.</p>
+      </div>
+      <div style="padding-top:8px;">
+        <p style="font-size:16px;line-height:1.65;color:var(--iron);margin-bottom:16px;">
+          Our curriculum spans <strong style="color:var(--black)">four pillars</strong>: agent architecture &amp; systems, reasoning &amp; planning, human-agent interaction, and governance &amp; safety. Every pillar has required courses and advanced seminars tied to active research programs.
+        </p>
+        <a href="#" class="btn btn-primary">Download Full Curriculum</a>
+      </div>
+    </div>
+
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-code">11-711 · Core</div>
+        <h4>Foundations of Agentic Language Models</h4>
+        <p>Architecture, training, and inference-time behavior of large language models as the reasoning substrate for AI agents.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-code">15-445 · Core</div>
+        <h4>Agent Tool Use &amp; Memory Systems</h4>
+        <p>Retrieval-augmented generation, vector memory, episodic memory, structured tool calling, and multi-turn agent state management.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-code">10-703 · Core</div>
+        <h4>Deep Reinforcement Learning for Agents</h4>
+        <p>Policy gradients, model-based RL, reward modeling, and RLHF — the learning foundations behind autonomous goal pursuit.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-code">05-899 · Advanced</div>
+        <h4>Multi-Agent Systems &amp; Emergent Behavior</h4>
+        <p>Game theory, mechanism design, and empirical study of emergent coordination and competition in large multi-agent environments.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-code">05-392 · Core</div>
+        <h4>Designing Human–Agent Collaboration</h4>
+        <p>Cognitive models of human trust in automation, shared mental models, handoff design, and evaluation of human-AI teams.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-code">94-834 · Policy</div>
+        <h4>AI Governance &amp; Agentic Risk</h4>
+        <p>Incident analysis, regulatory frameworks, liability in autonomous systems, red-teaming methodologies, and global AI policy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">
+        <div class="tartan-bar"></div>
+        <span>Your Path</span>
+      </div>
+      <h2 class="section-heading">From Application to Impact</h2>
+      <p class="section-lead" style="margin: 0 auto;">A clear progression from admission through research, industry, and leadership.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="step-dot">1</div>
+        <h3>Apply &amp; Connect</h3>
+        <p>Submit your application, attend an info session with faculty, and get matched to the program that fits your background and goals.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-dot">2</div>
+        <h3>Build Foundations</h3>
+        <p>Year one covers the core: agent architecture, reasoning systems, and human-AI interaction. Everyone builds a working agent by December.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-dot">3</div>
+        <h3>Research &amp; Specialize</h3>
+        <p>Join a research lab, work alongside faculty on live problems, and choose a specialization: systems, safety, HCI, or policy.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-dot">4</div>
+        <h3>Ship &amp; Lead</h3>
+        <p>Capstone project deployed in a real organization. Graduates join labs, found companies, or enter policy roles with a portfolio that speaks for itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FACULTY QUOTE ── -->
+<section class="quote-section">
+  <div class="container">
+    <div class="quote-layout">
+      <div class="quote-block">
+        <blockquote>
+          The question isn't whether your organization will use AI agents. It's whether the people designing and governing them understand what they're actually building.
+        </blockquote>
+        <div class="quote-attr">
+          <div class="attr-avatar">E</div>
+          <div>
+            <div class="attr-name">Dr. Elena Marchetti</div>
+            <div class="attr-title">Professor, Machine Learning Department · AIU</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faculty-grid">
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background:var(--red);">S</div>
+          <h4>Prof. Sofia Delacroix</h4>
+          <p>Human–Agent Interaction Institute</p>
+          <div class="area">Human–Agent Interaction · XAI</div>
+        </div>
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background:var(--navy);">J</div>
+          <h4>Prof. James Okafor</h4>
+          <p>Language &amp; Reasoning Institute</p>
+          <div class="area">Agentic LLMs · Tool Use</div>
+        </div>
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background:var(--teal);">P</div>
+          <h4>Prof. Priya Nair</h4>
+          <p>Statistics &amp; Data Science</p>
+          <div class="area">Agent Evaluation · Uncertainty</div>
+        </div>
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background:var(--red-dark);">M</div>
+          <h4>Prof. Marcus Webb</h4>
+          <p>Computer Science Dept.</p>
+          <div class="area">Safety · Robustness · Verification</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h2>The Architects of the<br>Agentic Future Study Here.</h2>
+        <p>Applications for Fall 2025 are open. Join the university built from the ground up for the age of AI agents — and is building the curriculum the next generation will demand.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-inverse">Apply Now</a>
+        <a href="#" class="btn btn-ghost-white">Request Information</a>
+        <p class="cta-note">Applications close February 1, 2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-sig">
+          <div class="footer-sigil">A</div>
+          <div class="footer-sig-text">Agentic Intelligence<br>University</div>
+        </div>
+        <p>1 Agentic Way<br>San Francisco, CA 94105</p>
+        <p>+1 (415) 800-0100</p>
+        <p>info@aiu.edu</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">𝕏</a>
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">yt</a>
+          <a class="social-btn" href="#">ig</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>AI Programs</h5>
+        <ul>
+          <li><a href="#">B.S. Intelligent Systems</a></li>
+          <li><a href="#">M.S. Agentic AI</a></li>
+          <li><a href="#">Ph.D. ML &amp; Autonomous Systems</a></li>
+          <li><a href="#">AI Policy &amp; Governance</a></li>
+          <li><a href="#">Executive Certificate</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Research</h5>
+        <ul>
+          <li><a href="#">Language &amp; Reasoning Inst.</a></li>
+          <li><a href="#">Autonomous Systems Inst.</a></li>
+          <li><a href="#">Human–Agent Interaction Inst.</a></li>
+          <li><a href="#">AI Safety &amp; Security Inst.</a></li>
+          <li><a href="#">All Research Centers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Admission</h5>
+        <ul>
+          <li><a href="#">Apply Now</a></li>
+          <li><a href="#">Request Information</a></li>
+          <li><a href="#">Visit Campus</a></li>
+          <li><a href="#">Tuition &amp; Aid</a></li>
+          <li><a href="#">International Students</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Agentic Intelligence University. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Legal Info</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Site Map</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

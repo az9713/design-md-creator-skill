@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carnegie Mellon University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;0,8..60,900;1,8..60,700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:        #c41230;
+      --red-dark:   #941120;
+      --black:      #000000;
+      --white:      #ffffff;
+      --iron-gray:  #6d6e71;
+      --steel-gray: #e0e0e0;
+      --off-white:  #f5f5f5;
+      --gold:       #fdb515;
+      --blue-link:  #007bc0;
+      --navy:       #043673;
+      --font-serif: 'Source Serif 4', 'Times New Roman', Times, Georgia, serif;
+      --font-sans:  'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    html { font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--blue-link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+
+    /* ── Utility Bar ── */
+    .utility-bar {
+      background: var(--black);
+      padding: 0;
+    }
+    .utility-bar .container {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      height: 36px;
+      gap: 24px;
+    }
+    .utility-bar a {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--white);
+      opacity: 0.8;
+      transition: opacity 0.15s;
+    }
+    .utility-bar a:hover { opacity: 1; text-decoration: none; }
+
+    /* ── Navigation ── */
+    nav {
+      background: var(--red);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: rgba(0,0,0,0.20) 0px 2px 8px;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      height: 64px;
+      gap: 0;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-right: 40px;
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 40px;
+      height: 40px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      flex: 1;
+    }
+    .nav-links a {
+      display: block;
+      padding: 0 16px;
+      height: 64px;
+      line-height: 64px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--white);
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .nav-links a:hover { background: rgba(0,0,0,0.15); }
+    .nav-links a.active { background: rgba(0,0,0,0.25); }
+    .nav-cta {
+      margin-left: auto;
+    }
+    .btn-give {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 8px 20px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-decoration: none;
+    }
+    .btn-give:hover { background: #e8a510; text-decoration: none; }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: 2px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--red-dark); text-decoration: none; color: var(--white); }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--red);
+      padding: 10px 24px;
+      border-radius: 2px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border: 2px solid var(--red);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-outline:hover { background: var(--red); color: var(--white); text-decoration: none; }
+
+    .btn-inverse {
+      display: inline-block;
+      background: var(--white);
+      color: var(--red);
+      padding: 10px 24px;
+      border-radius: 2px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-inverse:hover { background: rgba(255,255,255,0.9); text-decoration: none; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      background: var(--black);
+      overflow: hidden;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+    }
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a0a0d 0%, #2d1015 40%, #1c1c2e 100%);
+      opacity: 0.9;
+    }
+    /* Decorative grid pattern suggesting campus architecture */
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(196,18,48,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196,18,48,0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 96px 64px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.10;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      margin-bottom: 24px;
+      max-width: 760px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.65;
+      letter-spacing: 0.1px;
+      color: rgba(255,255,255,0.75);
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* ── Stats Bar ── */
+    .stats-bar {
+      background: var(--red);
+      padding: 56px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 0 32px;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* ── Section Headers ── */
+    .section-header {
+      margin-bottom: 40px;
+    }
+    .tartan-bar {
+      width: 48px;
+      height: 4px;
+      background: var(--red);
+      margin-bottom: 16px;
+    }
+    .section-header h2 {
+      font-family: var(--font-sans);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.20;
+      letter-spacing: -0.2px;
+      color: var(--black);
+    }
+    .section-header p {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--iron-gray);
+      margin-top: 12px;
+      max-width: 640px;
+    }
+
+    /* ── News Section ── */
+    .section-news {
+      padding: 80px 0;
+      background: var(--white);
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .news-card {
+      background: var(--white);
+      border: 1px solid var(--steel-gray);
+      border-top: 4px solid var(--red);
+      border-radius: 4px;
+      box-shadow: rgba(0,0,0,0.08) 0px 2px 8px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .news-card:hover {
+      box-shadow: rgba(0,0,0,0.14) 0px 4px 16px;
+    }
+    .news-card-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #1a0a0d, #2d1015);
+      position: relative;
+      overflow: hidden;
+    }
+    .news-card-image.img-2 { background: linear-gradient(135deg, #0a1a2d, #0d2545); }
+    .news-card-image.img-3 { background: linear-gradient(135deg, #0a1a10, #0d3020); }
+    .news-card-image-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+    .news-card-body { padding: 20px; }
+    .news-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+    .news-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .news-card h3 a { color: var(--black); }
+    .news-card h3 a:hover { color: var(--red); text-decoration: none; }
+    .news-card p {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.60;
+      color: var(--iron-gray);
+      margin-bottom: 16px;
+    }
+    .news-meta {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--iron-gray);
+    }
+
+    /* ── Feature Section ── */
+    .section-feature {
+      padding: 80px 0;
+      background: var(--off-white);
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .feature-image {
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #1a0a0d 0%, #c41230 60%, #941120 100%);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-image::after {
+      content: 'RESEARCH PHOTO';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      display: grid;
+      place-items: center;
+    }
+    .feature-content h2 {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+    .feature-content p {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.60;
+      color: var(--iron-gray);
+      margin-bottom: 32px;
+    }
+
+    /* ── Red CTA Section ── */
+    .section-cta {
+      background: var(--red);
+      padding: 80px 0;
+    }
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+    .cta-text h2 {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .cta-text p {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.85);
+      max-width: 520px;
+    }
+    .cta-actions { display: flex; gap: 16px; flex-shrink: 0; flex-wrap: wrap; }
+
+    /* ── Research Areas ── */
+    .section-research {
+      padding: 80px 0;
+      background: var(--white);
+    }
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .research-card {
+      padding: 32px;
+      border: 1px solid var(--steel-gray);
+      border-radius: 4px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .research-card:hover {
+      box-shadow: rgba(0,0,0,0.08) 0px 4px 16px;
+      border-color: var(--red);
+    }
+    .research-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--red);
+      border-radius: 2px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .research-icon svg { fill: var(--white); width: 24px; height: 24px; }
+    .research-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.30;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .research-card p {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.60;
+      color: var(--iron-gray);
+      margin-bottom: 20px;
+    }
+    .research-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--red);
+      letter-spacing: 0.3px;
+    }
+    .research-link:hover { color: var(--red-dark); text-decoration: underline; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.6);
+      margin-top: 16px;
+      max-width: 280px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--white);
+    }
+    .footer-logo-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-bottom-links { display: flex; gap: 24px; }
+    .footer-bottom-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+    }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .container { padding: 0 32px; }
+      .hero-content { padding: 80px 32px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 32px; }
+      .stat-item:last-child, .stat-item:nth-child(2) { border-bottom: none; }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 16px; }
+      .hero h1 { font-size: 36px; }
+      .hero-content { padding: 64px 16px; }
+      .news-grid { grid-template-columns: 1fr; }
+      .research-grid { grid-template-columns: 1fr; }
+      .cta-inner { flex-direction: column; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Utility Bar -->
+  <div class="utility-bar">
+    <div class="container">
+      <a href="#">MyAndrew</a>
+      <a href="#">Alumni</a>
+      <a href="#">Directory</a>
+      <a href="#">News</a>
+      <a href="#">Events</a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-mark">C</div>
+          <div class="nav-logo-text">Carnegie Mellon<br>University</div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#" class="active">About</a></li>
+          <li><a href="#">Academics</a></li>
+          <li><a href="#">Admission</a></li>
+          <li><a href="#">Research</a></li>
+          <li><a href="#">Campus Life</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="#" class="btn-give">Give</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-image"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Pittsburgh · Silicon Valley · Qatar · Africa</span>
+      <h1>Where Bold Ideas<br>Become <span>Reality</span></h1>
+      <p class="hero-sub">Carnegie Mellon is a global research university known for its world-class, interdisciplinary programs in science, technology, engineering, business, the arts, and humanities.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Explore Admission</a>
+        <a href="#" class="btn-inverse">Our Research</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">15,818</div>
+          <div class="stat-label">Students Enrolled</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">#1</div>
+          <div class="stat-label">Computer Science Program</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">$960M</div>
+          <div class="stat-label">Annual Research Expenditures</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">112+</div>
+          <div class="stat-label">Countries Represented</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- News Section -->
+  <section class="section-news">
+    <div class="container">
+      <div class="section-header">
+        <div class="tartan-bar"></div>
+        <h2>Latest from CMU</h2>
+        <p>Research breakthroughs, campus life, and stories of the people who make Carnegie Mellon extraordinary.</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-card-image">
+            <span class="news-card-image-label">AI Research Photo</span>
+          </div>
+          <div class="news-card-body">
+            <span class="news-tag">Artificial Intelligence</span>
+            <h3><a href="#">CMU Researchers Develop New Framework for Trustworthy AI Systems</a></h3>
+            <p>A team from the School of Computer Science has published a landmark paper on interpretable machine learning, advancing safety in autonomous systems.</p>
+            <div class="news-meta">November 14, 2024 · 5 min read</div>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-card-image img-2">
+            <span class="news-card-image-label">Engineering Photo</span>
+          </div>
+          <div class="news-card-body">
+            <span class="news-tag">Engineering</span>
+            <h3><a href="#">New Robotics Institute Lab Opens in Gates-Hillman Center</a></h3>
+            <p>The state-of-the-art facility will support the next generation of robotics research, with a focus on human-robot collaboration in industrial settings.</p>
+            <div class="news-meta">November 10, 2024 · 4 min read</div>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-card-image img-3">
+            <span class="news-card-image-label">Campus Photo</span>
+          </div>
+          <div class="news-card-body">
+            <span class="news-tag">Campus Life</span>
+            <h3><a href="#">CMU Named Among Most Innovative Universities for Fifth Consecutive Year</a></h3>
+            <p>U.S. News &amp; World Report recognizes Carnegie Mellon's culture of interdisciplinary innovation and its impact on industry and public policy.</p>
+            <div class="news-meta">November 7, 2024 · 3 min read</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Section -->
+  <section class="section-feature">
+    <div class="container">
+      <div class="feature-grid">
+        <div class="feature-image"></div>
+        <div class="feature-content">
+          <div class="tartan-bar"></div>
+          <h2>The Birthplace of Artificial Intelligence</h2>
+          <p>In 1956, Herbert Simon and Allen Newell wrote the first AI program at Carnegie Mellon. Today, CMU researchers continue to lead the world in AI, machine learning, robotics, and human-computer interaction — pushing the boundaries of what machines can perceive, learn, and do.</p>
+          <p>Our interdisciplinary approach brings together computer scientists, engineers, artists, policymakers, and ethicists to ensure that transformative technology serves humanity.</p>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="#" class="btn-primary">Explore CS Research</a>
+            <a href="#" class="btn-outline">AI Initiative</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section-cta">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <h2>Ready to Change the World?</h2>
+          <p>Join a community of curious, driven people who aren't afraid to tackle the hardest problems. Applications for Fall 2025 are now open.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="#" class="btn-inverse">Apply Now</a>
+          <a href="#" style="display:inline-block; color: rgba(255,255,255,0.85); font-size: 14px; font-weight: 600; padding: 10px 24px; letter-spacing: 0.5px; border: 2px solid rgba(255,255,255,0.4); border-radius: 2px; text-decoration: none; transition: border-color 0.15s;">
+            Request Info
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Areas -->
+  <section class="section-research">
+    <div class="container">
+      <div class="section-header">
+        <div class="tartan-bar"></div>
+        <h2>Areas of Research Excellence</h2>
+        <p>Seven colleges, 300+ research centers, and a culture that rewards crossing disciplinary boundaries.</p>
+      </div>
+      <div class="research-grid">
+        <div class="research-card">
+          <div class="research-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+          <h3>Artificial Intelligence & Machine Learning</h3>
+          <p>From foundational theory to real-world deployment, CMU's AI research spans safety, fairness, natural language, and autonomous systems.</p>
+          <a href="#" class="research-link">Explore AI Research →</a>
+        </div>
+        <div class="research-card">
+          <div class="research-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          </div>
+          <h3>Robotics & Autonomous Systems</h3>
+          <p>The Robotics Institute — the world's largest academic robotics research program — advances autonomous vehicles, surgical robots, and field robotics.</p>
+          <a href="#" class="research-link">Explore Robotics →</a>
+        </div>
+        <div class="research-card">
+          <div class="research-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+          </div>
+          <h3>Cybersecurity & Privacy</h3>
+          <p>CyLab, the nation's largest university security and privacy research institute, addresses threats across infrastructure, healthcare, and financial systems.</p>
+          <a href="#" class="research-link">Explore CyLab →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-mark">C</div>
+            <div class="footer-logo-text">Carnegie Mellon<br>University</div>
+          </div>
+          <p>5000 Forbes Avenue<br>Pittsburgh, PA 15213<br>United States</p>
+          <p style="margin-top: 12px;">+1 (412) 268-2000</p>
+        </div>
+        <div class="footer-col">
+          <h4>Academics</h4>
+          <ul>
+            <li><a href="#">Undergraduate</a></li>
+            <li><a href="#">Graduate</a></li>
+            <li><a href="#">Online Learning</a></li>
+            <li><a href="#">Executive Education</a></li>
+            <li><a href="#">All Programs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Research</h4>
+          <ul>
+            <li><a href="#">Research Centers</a></li>
+            <li><a href="#">Faculty Research</a></li>
+            <li><a href="#">Partnerships</a></li>
+            <li><a href="#">Technology Transfer</a></li>
+            <li><a href="#">Publications</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>About CMU</h4>
+          <ul>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Leadership</a></li>
+            <li><a href="#">Global Campuses</a></li>
+            <li><a href="#">Diversity & Inclusion</a></li>
+            <li><a href="#">Sustainability</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Carnegie Mellon University</p>
+        <div class="footer-bottom-links">
+          <a href="#">Legal Info</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Accessibility</a>
+          <a href="#">Site Map</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
